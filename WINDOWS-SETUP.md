@@ -58,7 +58,7 @@ Windows says the zip is blocked, run `Unblock-File` on it first. Then skip step 
 **Otherwise, from GitHub** (if the owner gave you a repository link):
 
 ```powershell
-git clone <the link> C:\peakcut
+git clone https://github.com/tahsingaming33/PeakCut.git C:\peakcut
 cd C:\peakcut
 ```
 
