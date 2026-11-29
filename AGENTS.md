@@ -4,6 +4,9 @@ A short map for contributors and AI coding assistants.
 
 ## Installing or updating PeakCut for someone
 
+**On Windows, follow [WINDOWS-SETUP.md](WINDOWS-SETUP.md) step by step** (it covers moving the owner's settings and
+connected accounts from their Mac).
+
 **Before installing, ask the person where to put it**, and suggest a short, permanent folder: `C:\peakcut` on
 Windows, `~/peakcut` on a Mac or Linux. Do not just clone into the folder you happen to be running in: AI assistants
 often run in a temporary, scratch or session workspace, which gets deleted, and whose path is long enough that

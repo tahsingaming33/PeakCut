@@ -21,6 +21,8 @@ CLAUDE.local.md
 .vscode/
 .idea/
 *.bat
+!/Start PeakCut.bat
+!/Connect Instagram.bat
 Thumbs.db
 .DS_Store
 
@@ -30,3 +32,6 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+
+# ---- helper logs
+tunnel*.log*

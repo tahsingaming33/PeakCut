@@ -1589,7 +1589,7 @@ def apps_get(request: Request):
 def apps_put(request: Request, body: dict = Body(...)):
     _admin(request)
     try:
-        return accounts.save_app(str(body.get("platform", "")), body.get("client_id"), body.get("client_secret"))
+        return accounts.save_app(str(body.get("platform", "")), body.get("client_id"), body.get("client_secret"), body.get("config_id"))
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -1711,6 +1711,15 @@ def admin_delete_user(request: Request, uid: str, body: dict = Body(...)):
     with db.engine.begin() as c:
         admins._log(c, me_.id, "delete", target.id, "account deleted")
     return {"ok": True}
+
+
+# Discover add-on (streamers, campaigns, schedule): its own file, so PeakCut updates do not undo it.
+from . import discover as _discover  # noqa: E402
+_discover.attach(app)
+from . import framing as _framing  # noqa: E402  NeonClipping's layouts and hand-drawn facecam boxes
+_framing.attach(app)
+from . import cleanup as _cleanup  # noqa: E402  deleting leaves no trace
+_cleanup.attach(app)
 
 
 def main():

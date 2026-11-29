@@ -212,6 +212,11 @@ def log(cid, msg: str):
     if not cid or ctx.uid_or_none() is None or not root(cid).exists():
         return
     path = root(cid) / "log.jsonl"
+    try:
+        from . import livelog
+        livelog.say("creator", msg)
+    except Exception:  # noqa: BLE001
+        pass
     with _lock:
         with path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"t": time.time(), "msg": msg}) + "\n")

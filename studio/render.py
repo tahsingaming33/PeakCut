@@ -314,7 +314,11 @@ def _render_in(work: Path, src: Path, out_dir: Path, name: str, start, end, layo
         shutil.copyfile(f, work / "f" / f.name)
     fc = _filter(layout, fg_h, face) + f"[v0]ass={name}.ass:fontsdir=f[v]"
     base = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.2f}", "-t", f"{end - start:.2f}", "-i", str(src),
-            "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+            # aresample first: the sound always starts at 0 with the picture. Footage cut from a stream can have its
+            # sound start a little after its picture; the file then says "sound starts at 0.9 s", which browsers and
+            # Instagram follow but many video players ignore, playing it early and out of sync. Silence fills the gap,
+            # so every word keeps exactly the same place against the picture.
+            "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0", "-af", "aresample=async=1:first_pts=0,loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "160k", "-ar", "48000"]
     for k, v in (meta or {}).items():
         if v:

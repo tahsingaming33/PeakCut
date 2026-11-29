@@ -214,6 +214,11 @@ def _set(job, **kw):
     with _lock:
         job.update(kw)
     save(job)
+    try:
+        from . import livelog
+        livelog.job_step(job)
+    except Exception:  # noqa: BLE001  the live log must never break a job
+        pass
 
 
 def _remap(path, folder: Path):

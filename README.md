@@ -1,5 +1,8 @@
 # PeakCut
 
+> **This copy** adds Streamers, Campaigns, Schedule, framing and an editing timeline: see [EXTRAS.md](EXTRAS.md).
+> Setting it up on Windows (also for an AI assistant doing it for you): [WINDOWS-SETUP.md](WINDOWS-SETUP.md).
+
 Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source: run it on
 your own computer or server, with your own AI key.
 
